@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+        }
+        svg {
+            width: 220px;
+            height: 275px;
+        }
+        svg line, svg circle {
+            stroke: #333;
+            stroke-width: 4;
+            stroke-linecap: round;
+            fill: none;
+        }
+        #palavra {
+            font-size: 32px;
+            letter-spacing: 4px;
+        }
+        input {
+            width: 50px;
+            text-align: center;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <h1>🪢 Jogo da Forca</h1>
+
+    
+    <svg viewBox="0 0 200 250">
+        
+        <line x1="20" y1="230" x2="120" y2="230"></line>
+        <line x1="70" y1="230" x2="70" y2="20"></line>
+        <line x1="70" y1="20" x2="150" y2="20"></line>
+        <line x1="150" y1="20" x2="150" y2="50"></line>
+
+        
+        <circle class="parte" cx="150" cy="70" r="20"></circle>
+        <line class="parte" x1="150" y1="90" x2="150" y2="150"></line>
+        <line class="parte" x1="150" y1="105" x2="120" y2="135"></line>
+        <line class="parte" x1="150" y1="105" x2="180" y2="135"></line>
+        <line class="parte" x1="150" y1="150" x2="125" y2="195"></line>
+        <line class="parte" x1="150" y1="150" x2="175" y2="195"></line>
+    </svg>
+
+    <p>Palavra: <strong id="palavra"></strong></p>
+    <p>Vidas restantes: <span id="tentativas">6</span></p>
+    <p>Letras erradas: <span id="descartados"></span></p>
+
+    <input type="text" id="campo-letra" maxlength="1" placeholder="?">
+    <button id="btn-testar">Testar</button>
+    <button id="btn-reiniciar">Reiniciar</button>
+    <div id="status"></div>
+
+    <script src="forca.js"></script>
+</body>
+</html>
